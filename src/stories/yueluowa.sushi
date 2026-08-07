@@ -1,0 +1,347 @@
+// 月落洼 · 局外人档案
+// 把多人剧本杀改造为单人推理游戏：玩家扮演局外人侦探，调查时珞庄连环命案
+
+~ let know_twins = false
+~ let know_shift = false
+~ let clue_love = false
+~ let clue_cup = false
+~ let clue_knife = false
+~ let clue_clothes = false
+~ let clue_jealous = false
+~ let clue_mad = false
+~ let clue_yana = false
+~ let suspect = ''
+
+## start
+---
+mood: still
+enter: typewriter
+speed: slow
+---
+@bg_show("linear-gradient(180deg, #0b0f14, #020305)")
+[[月落洼]]{color: #8aa8b0}。民国三年，九月二十日。
+江苏与浙江交界处，晨雾裹着一座叫[[时珞庄]]{color: #b8a890}的老宅。
+庄主[[安季奚]]{color: #c9b896}死于非命，五个孩子里四死一疯。
+你是奉命善后的[[局外人]]{color: #ffd76c}。
+笔记、证词、尸体，都在等你。
++ 翻开案卷 -> dangan
+
+## dangan
+---
+mood: still
+enter: typewriter
+---
+@bg_show("linear-gradient(180deg, #141920, #0a0d12)")
+案卷封皮上印着「月落洼」三个字，墨迹像被水洇过。
+庄内养有五名子侄：侄子[[安梧]]{color: #a8b8a0}、管家外甥[[吾特]]{color: #b0b0b0}、养子[[睿司]]{color: #a8c0d0}、养女[[尔芙]]{color: #d4a5a5}、表外甥女[[伍艾菲]]{color: #e8d4c4}。
+平日由管家[[老张]]{color: #9aa0a6}与女佣李妈照料。
++ 先查看庄园格局 -> manor
++ 直接进入现场 -> scene
++ 已有头绪，开始推理 -> tuli
+
+## manor
+---
+mood: still
+enter: typewriter
+---
+@bg_show("linear-gradient(180deg, #1a2228, #0d1215)")
+你摊开庄内地图，一座主院居于中央，左右男女宿院，后有仓库、厨房与一间禁闭室。
+@image("/maps/manor.svg", "时珞庄总平面图")
+安梧疯癫中反复念叨「还有一座时珞庄」——一模一样的房子、一模一样的人。
+你起初只当是疯话，但庄外石墩上确实刻着一条通往林中的「小路」。
++ 记住地图，去现场 -> scene
++ 返回案卷中心 -> dangan
+
+## scene
+---
+mood: still
+enter: typewriter
+---
+@bg_show("linear-gradient(180deg, #1f1010, #0a0505)")
+穿过前院，血腥气混着药水味扑面而来。
+五具尸首或倒或卧，分布在不同房间。你要从哪里开始？
+@image("/maps/scene.svg", "现场尸体分布")
++ 检查伍艾菲 -> wu_aifei
++ 检查尔芙 -> er_fu
++ 检查睿司 -> rui_si
++ 检查吾特 -> wute
++ 检查安季奚 -> an_jixi
++ 去听证人陈述 -> zhengci
++ 整理线索，准备指认 -> tuli
+
+## wu_aifei
+---
+mood: still
+enter: typewriter
+---
+@bg_show("linear-gradient(180deg, #201010, #0a0505)")
+[[伍艾菲]]{color: #e8d4c4}倒在女宿院五号房门前，胸口一道刀伤贯穿衣衫。
+她脸颊尚有余温，手中却紧攥着什么。
+* 掰开她的手
+> 一朵干枯的[[并蒂莲]]{color: #d4a5a5}落在掌心，花心里夹着半张字条。
+> 字迹清秀：「送给伍艾菲。——睿司」
+> ~ clue_love = true
+* 检查伤口
+> 伤口由宽刃利器造成，刀口深而整齐，不像是临时找到的器物。
+> ~ clue_knife = true
++ 返回现场 -> scene
+
+## er_fu
+---
+mood: still
+enter: typewriter
+---
+@bg_show("linear-gradient(180deg, #201010, #0a0505)")
+[[尔芙]]{color: #d4a5a5}倒在仓库通往别馆的小路旁，后脑凹陷，身下压着一块带血的石头。
+她曾是庄里最活泼的女孩，如今只剩一双惊恐的眼。
+* 查看她的朝向
+> 她面朝别馆方向，仿佛正往回跑，却在途中被人从背后击倒。
+> ~ clue_clothes = true
+* 检查随身物品
+> 口袋里有一本见习护士笔记，最后一页写着：「我看见吾特拖着一个像睿司的人……」
+> ~ clue_jealous = true
++ 返回现场 -> scene
+
+## rui_si
+---
+mood: still
+enter: typewriter
+---
+@bg_show("linear-gradient(180deg, #201010, #0a0505)")
+[[睿司]]{color: #a8c0d0}倒在石屋发电机旁，衣衫湿透，胸口插着一把割肉刀。
+发电机外壳焦黑，似乎有人触电后引发了跳闸。
+* 拔出刀具
+> 刀柄刻着「3」字，是北庄厨房的[[割肉刀]]{color: #b0b0b0}。
+> 刀身血迹与伍艾菲伤口吻合。
+> ~ clue_knife = true
+* 查看他的手
+> 手指有撬锁痕迹，掌心还攥着半片给伍艾菲的情书残页。
+> ~ clue_love = true
++ 返回现场 -> scene
+
+## wute
+---
+mood: still
+enter: typewriter
+---
+@bg_show("linear-gradient(180deg, #201010, #0a0505)")
+[[吾特]]{color: #b0b0b0}倒在南庄男宿院外的草丛里，颈间有勒痕，衣襟与腰带却浸满鲜血。
+那些血不是他自己的——他死于窒息，而非刀伤。
+* 检查衣着
+> 他身上这套灰布衫尺寸略小，后腰还别着一把不属于他的钥匙。
+> 这意味着凶手与他换了衣服，穿着他的外衣逃离。
+> ~ clue_clothes = true
+* 搜查内袋
+> 贴身口袋里藏着一张反复折叠的字条，上面写满同一个名字：[[伍艾菲]]{color: #e8d4c4}。
+> 最后一行字迹潦草：「她为什么看不见我？」
+> ~ clue_jealous = true
++ 返回现场 -> scene
+
+## an_jixi
+---
+mood: still
+enter: typewriter
+---
+@bg_show("linear-gradient(180deg, #201010, #0a0505)")
+[[安季奚]]{color: #c9b896}仰倒在主人房的书案前，面色青紫，嘴角残留白沫。
+桌上有一只摔碎的[[绿色茶杯]]{color: #7fb069}，茶水洒了一地。
+* 检查茶杯残片
+> 杯壁内侧附着结晶，气味刺鼻，是杀虫药「砒霜同类」的剧毒。
+> ~ clue_cup = true
+* 查看桌上日历
+> 北庄日历停在「九月二十日」，南庄日历却停在「九月十三日」。
+> 同一个庄子，竟然过着相差七天的日子。
+> ~ know_shift = true
++ 返回现场 -> scene
+
+## zhengci
+---
+mood: still
+enter: typewriter
+---
+@bg_show("linear-gradient(180deg, #2a2520, #15120f)")
+幸存者被分别看管。你决定先听谁的陈述？
++ 审问疯癫的安梧 -> zheng_anwu
++ 审问老张 -> zheng_laozhang
++ 审问李妈 -> zheng_lima
++ 返回现场 -> scene
+
+## zheng_anwu
+---
+mood: still
+enter: typewriter
+---
+@bg_show("linear-gradient(180deg, #1a2520, #0d1510)")
+[[安梧]]{color: #a8b8a0}被绑在椅子上，眼神涣散，嘴里念念有词。
+「有两个……两个时珞庄……我看见了另一个我……」
+* 追问「另一个我」
+> 他突然睁大眼：「他们骗我们，北庄比南庄快七天！老爷每星期来两次，我们却以为半个月一次！」
+> ~ know_twins = true
+> ~ know_shift = true
+> ~ clue_mad = true
+* 追问「魔神」
+> 「魔神就是机器……不，是书……《择偶魔神》……时间机器……」他抱住头，再也说不出完整句子。
+> ~ clue_mad = true
++ 结束审问 -> zhengci
+
+## zheng_laozhang
+---
+mood: still
+enter: typewriter
+---
+@bg_show("linear-gradient(180deg, #2a2520, #15120f)")
+[[老张]]{color: #9aa0a6}垂头坐在墙角，手里攥着两串钥匙。
+「老爷让我和弟弟各管一庄，孩子们不能知道对方存在。」
+* 追问九月十三日
+> 「那天北庄日期是九月二十。老爷先在北庄上课，见了伍艾菲……后来伍艾菲就死了。」
+> 「我看见吾特被老爷骂完跑出去，没多久又回来，身上有股杀气。」
+> ~ clue_jealous = true
+> ~ know_shift = true
+* 追问九月二十日
+> 「老爷从南庄回来，用绿色杯子喝了口水，就倒下了。」
+> ~ clue_cup = true
++ 结束审问 -> zhengci
+
+## zheng_lima
+---
+mood: still
+enter: typewriter
+---
+@bg_show("linear-gradient(180deg, #2a2520, #15120f)")
+李妈一边抹泪，一边收拾摔碎的碗碟。
+「伍艾菲小姐早上还帮我热过水，说要做二锦馅……」
+* 追问厨房细节
+> 「那绿色杯子是安梧少爷常用的，老爷说他不讲究，就拿去喝了。」
+> 「伍艾菲和安梧用过之后，我看见吾特进过厨房，手里攥着一个小瓶。」
+> ~ clue_cup = true
+> ~ clue_jealous = true
+* 追问伍艾菲的心事
+> 「她最近总捧着一本书笑，说是《长腿叔叔》……还藏着一朵并蒂莲。」
+> ~ clue_love = true
++ 结束审问 -> zhengci
+
+## tuli
+---
+mood: still
+enter: typewriter
+---
+@bg_show("linear-gradient(180deg, #1a1220, #0d0812)")
+你在案桌前摊开所有记录。
+@if {know_twins && know_shift}
+> 两座时珞庄、相差七天的日历——这是安季奚双生实验的根基，也是所有目击混乱的来源。
+@else
+> 你还想不通为什么证人会在不同日期看到同一个人。
+@if {clue_love}
+> 伍艾菲与睿司相恋，并蒂莲和情书可以证明。
+@else
+> 关于伍艾菲的感情，还缺少直接线索。
+@if {clue_jealous}
+> 吾特暗恋伍艾菲多年，案发前后被老爷责骂、形迹可疑。
+@else
+> 你还不知道谁对伍艾菲怀有私情。
+@if {clue_knife}
+> 凶器来自北庄厨房，是被吾特熟悉的割肉刀。
+@else
+> 凶器的来源尚未查清。
+@if {clue_clothes}
+> 死去的吾特穿着不合身的血衣——真凶与他换了衣服，冒充他离开。
+@else
+> 吾特尸体上的血衣与死因之间的矛盾还没解释。
+@if {clue_cup}
+> 安季奚死于绿杯中的毒药，吾特案发前曾在厨房逗留。
+@else
+> 安季奚中毒的环节仍缺少下毒者。
++ {know_twins && know_shift} 拼合双庄真相 -> shuangzhuang
++ {know_twins && know_shift && clue_love && clue_jealous && clue_knife && clue_clothes && clue_cup} 指认真凶 -> zhiren
++ 返回现场 -> scene
++ 再去庄园看看 -> manor
+
+## shuangzhuang
+---
+mood: still
+enter: typewriter
+---
+@bg_show("linear-gradient(180deg, #1a1220, #0d0812)")
+你终于把碎片拼成一幅完整的图。
+@image("/maps/twins.svg", "南北双庄示意图")
+安季奚把五对双胞胎分开养在南北两座一模一样的时珞庄，让两边都以为世上只有自己。
+北庄的日历比南庄整整快了一周。同一个人，可能在一周前于北庄被目击，又在一周后出现在南庄。
+所谓「另一个我」，不过是被实验拆开的孪生兄弟。
+~ know_twins = true
+~ know_shift = true
+~ clue_yana = true
++ 回推理中心 -> tuli
+
+## zhiren
+---
+mood: still
+enter: typewriter
+---
+@bg_show("linear-gradient(180deg, #1f0f14, #0a0508)")
+你提起笔，在供状末尾写下凶手的名字。
++ 指认安梧
+> ~ suspect = '安梧'
+> -> judge
++ 指认吾特
+> ~ suspect = '吾特'
+> -> judge
++ 指认睿司
+> ~ suspect = '睿司'
+> -> judge
++ 指认尔芙
+> ~ suspect = '尔芙'
+> -> judge
++ 指认老张
+> ~ suspect = '老张'
+> -> judge
+
+## judge
+---
+mood: still
+enter: typewriter
+---
+@bg_show("linear-gradient(180deg, #120a10, #050308)")
+@if {suspect === '吾特'}
+> 你盯着吾特的名字，把所有碎片拼在一起。
+> -> zhenxiang
+@else
+> 你写下这个名字，但心里隐隐不安。
+> -> cuowu
+
+## zhenxiang
+---
+mood: still
+enter: typewriter
+speed: slow
+---
+@bg_show("linear-gradient(180deg, #1d2a34, #0d151c)")
+真凶是[[吾特]]{color: #b0b0b0}，北庄的吾特。
+他暗恋[[伍艾菲]]{color: #e8d4c4}多年，却在九月十三日撞见她与[[安季奚]]{color: #c9b896}亲昵。嫉妒与绝望吞没了他。
+他抄起北庄厨房的[[割肉刀]]{color: #b0b0b0}，杀了伍艾菲；又追到石屋，杀了返回的[[睿司]]{color: #a8c0d0}。
+[[尔芙]]{color: #d4a5a5}撞见他拖动尸体，被他追上去用石头击倒。
+为了逃离现场，他勒死了自己的南庄孪生兄弟[[吾特]]{color: #b0b0b0}，换上对方的血衣，让所有人以为死者是真凶。
+最后，他把从尔芙处得来的杀虫药下进[[绿色茶杯]]{color: #7fb069}，毒杀了归庄的安季奚。
+双庄实验制造了「另一个自己」的幻觉；而嫉妒，制造了这场真实的噩梦。
+[[月落洼]]{color: #8aa8b0}的水面恢复平静，像是什么都没发生过。
++ 合上案卷 -> END
+
+## cuowu
+---
+mood: still
+enter: typewriter
+---
+@bg_show("linear-gradient(180deg, #2a1a1a, #150a0a)")
+@if {suspect === '安梧'}
+> 安梧确实疯了，但他的疯话恰恰是双庄存在的证据。
+> 案发后他已被关在别馆白屋子，无法进出厨房，更不可能连杀数人。
+@elif {suspect === '睿司'}
+> 睿司是伍艾菲的心上人，他写的情书还夹在她手中的并蒂莲里。
+> 他自己也身中一刀，倒在发电机旁，如何能是凶手？
+@elif {suspect === '尔芙'}
+> 尔芙爱慕吾特，又嫉妒伍艾菲得到安季奚的关注，但她后脑遭受重击——她是目击者，不是凶手。
+@elif {suspect === '老张'}
+> 老张兄弟确实替老爷隐瞒了双庄，也帮忙收拾了残局，但他们没有杀害伍艾菲的动机，更不会毒杀自己的主子。
+@else
+> 这个怀疑站不住脚，证据链无法闭合。
++ 重新整理线索 -> tuli
++ 再次指认 -> zhiren

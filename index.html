@@ -54,6 +54,13 @@
           </div>
           <div id="glossary-list"></div>
         </div>
+
+        <div class="sidebar-section" id="style-section">
+          <div class="sidebar-header">
+            <span class="sidebar-title">▾ 样式表</span>
+          </div>
+          <div id="style-mount"></div>
+        </div>
       </div>
 
       <!-- ======== 中间：SushiML 编辑器 ======== -->
@@ -64,9 +71,11 @@
             <span id="status-chip" class="status-chip ok">✓ 校验通过</span>
           </div>
           <div class="editor-actions">
+            <select id="story-select" class="theme-select" title="切换故事" aria-label="切换故事"></select>
             <select id="theme-select" class="theme-select" title="切换界面主题" aria-label="切换界面主题"></select>
             <button id="btn-ai" class="btn-accent" title="用 AI 生成分支故事">✨ AI 生成</button>
             <button id="btn-export" class="btn-ghost" title="导出为可双击独立打开的 HTML5 网页">⬇ 导出 HTML5</button>
+            <button id="btn-export-tts" class="btn-ghost" title="零渲染导出内容层为 SSML（供 TTS / 终端消费）">⬇ 导出台词(SSML)</button>
             <button id="btn-apply" class="btn-primary" title="应用到预览（Ctrl+Enter）">▶ 应用</button>
           </div>
         </div>

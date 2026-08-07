@@ -24,10 +24,13 @@ import type {
   SceneDirectives,
   SentenceDirectives,
   SushiDiagnostic,
+  SushiStyle,
+  WordStyleRule,
   ExprToken,
   VariantToken,
 } from './types';
 import { END_TARGET, KNOWN_COMMANDS } from './types';
+import { resolveSceneStyle, resolveWordStyle } from './styleParser';
 import type { StoryState, StateChangeEvent } from '../types/story';
 
 /**
@@ -78,6 +81,9 @@ const RESUME_CHOICE_SUFFIX = '」继续探索';
 
 export class SushiMLStoryManager {
   private document: SushiDocument;
+  /** Phase 5：外置样式表（编辑器「应用样式」或自动加载注入）。
+   *  独立于 document（document 在每次 reload 被重新解析），跨热重载持久保留。 */
+  private style?: SushiStyle;
   private currentSceneId: string;
   private prevSceneId: string = '';
   private prevMood: string = '';
@@ -259,6 +265,27 @@ export class SushiMLStoryManager {
             break;
           }
           const args = this.evalCommandArgs(item.argsSource);
+
+          // @image 命令：在文本流中插入图片占位，渲染层会把它显示为块级图片
+          if (item.name === 'image') {
+            const url = String(args[0] ?? '');
+            const alt = args[1] != null ? String(args[1]) : '';
+            if (url) {
+              this.buffer.push({
+                text: '\uFFFC',
+                charMeta: [{
+                  sentenceIndex: this.buffer.length,
+                  isMarked: false,
+                  isImage: true,
+                  imageUrl: url,
+                  imageAlt: alt,
+                }],
+                directives: {},
+                glueAfter: false,
+              });
+            }
+          }
+
           emitter.emit('host:command', { name: item.name, args });
           break;
         }
@@ -631,6 +658,15 @@ export class SushiMLStoryManager {
   }
 
   /**
+   * 注入 / 清除 Phase 5 外置样式表。
+   * 样式仅在解析层定义，本方法使其真正被渲染层消费（词级 color/enter、mood/global typewriter/pause）。
+   * 调用方通常紧接着 advance() 以重新发射带样式的渲染数据。
+   */
+  setStyle(style: SushiStyle | undefined): void {
+    this.style = style;
+  }
+
+  /**
    * 获取当前渲染数据
    */
   getCurrentRenderData(): SceneRenderData | null {
@@ -693,13 +729,40 @@ export class SushiMLStoryManager {
     const chars: string[] = [];
     const meta: CharMeta[] = [];
 
+    // Phase 5：把外置样式表合并到本场景（mood 决定 mood/global 覆盖层）
+    const sceneStyle = this.style
+      ? resolveSceneStyle(this.style, scene.frontmatter.mood || 'default')
+      : undefined;
+
+    // 标记词文本查询表（markIndex → 词文本），用于词级样式查表
+    const textByMark = new Map<number, string>();
+    walkItems(scene.items, (item) => {
+      if (item.kind === 'sentence') {
+        for (const token of item.sentence.tokens) {
+          if (token.type === 'marked') textByMark.set(token.markIndex, token.text);
+        }
+      }
+    });
+
     this.buffer.forEach((ds, i) => {
       if (i > 0 && !this.buffer[i - 1].glueAfter) {
         chars.push('\n');
         meta.push({ sentenceIndex: i, isMarked: false });
       }
+      for (const cm of ds.charMeta) {
+        // 词级样式：外部 wordStyles[词文本] 叠加内联指令（内联优先），覆盖 color/enter
+        if (sceneStyle && cm.isMarked && cm.markIndex != null) {
+          const wordText = textByMark.get(cm.markIndex);
+          if (wordText) {
+            const inline: WordStyleRule = { color: cm.wordColor, enter: cm.enterEffect };
+            const resolved = resolveWordStyle(sceneStyle, wordText, inline);
+            meta.push({ ...cm, wordColor: resolved.color, enterEffect: resolved.enter });
+            continue;
+          }
+        }
+        meta.push(cm);
+      }
       chars.push(ds.text);
-      meta.push(...ds.charMeta);
     });
 
     // 收集标记词语（静态视图，供 tooltip/词汇表等）
@@ -725,7 +788,21 @@ export class SushiMLStoryManager {
       charMeta: meta,
       sceneId: scene.id,
       sceneDirectives: scene.frontmatter,
-      sentenceDirectives: this.buffer.map((ds) => ds.directives),
+      // mood/global 级 typewriter / pause 作为场景默认，合并进每句指令（句内已指定则不覆盖）
+      sentenceDirectives: this.buffer.map((ds) => {
+        const dir: SentenceDirectives = { ...ds.directives };
+        if (sceneStyle?.typewriter !== undefined && !dir.typewriter) {
+          dir.typewriter = `${sceneStyle.typewriter}ms`;
+        }
+        if (
+          sceneStyle?.pause !== undefined &&
+          !dir.pause &&
+          !dir['pause-after']
+        ) {
+          dir.pause = `${sceneStyle.pause}`;
+        }
+        return dir;
+      }),
       marks,
     };
   }

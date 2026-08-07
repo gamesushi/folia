@@ -177,14 +177,17 @@ export function resolveWordStyle(
 ): WordStyleRule {
   const result: WordStyleRule = {};
 
-  // 第一层：场景级默认
+  // 第一层：场景级默认（外部样式表词规则）
   if (sceneStyle?.wordStyles && sceneStyle.wordStyles[wordText]) {
     Object.assign(result, sceneStyle.wordStyles[wordText]);
   }
 
-  // 第二层：内联规则覆盖
+  // 第二层：内联规则覆盖（仅覆盖已显式定义的字段，undefined 不污染已解析结果）
   if (inlineRule) {
-    Object.assign(result, inlineRule);
+    if (inlineRule.color !== undefined) result.color = inlineRule.color;
+    if (inlineRule.size !== undefined) result.size = inlineRule.size;
+    if (inlineRule.enter !== undefined) result.enter = inlineRule.enter;
+    if (inlineRule.pause !== undefined) result.pause = inlineRule.pause;
   }
 
   return result;

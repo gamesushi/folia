@@ -27,6 +27,12 @@ export interface GlyphData {
   enterEffect?: string;
   /** 注释文本 */
   annotation?: string;
+  /** 是否为图片占位字素（@image） */
+  isImage?: boolean;
+  /** 图片 URL */
+  imageUrl?: string;
+  /** 图片替代文本 */
+  imageAlt?: string;
 }
 
 /**
@@ -43,6 +49,16 @@ export interface LayoutLineSnapshot {
   glyphs: GlyphData[];
 }
 
+/** 排版层计算出的图片块位置 */
+export interface LayoutImageBlock {
+  url: string;
+  alt?: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
 /**
  * 完整排版快照
  * 这是 Pretext 排版层到 p5.js 渲染层的唯一数据协议
@@ -54,4 +70,6 @@ export interface LayoutSnapshot {
   mood: string;
   /** 所有行的排版数据 */
   lines: LayoutLineSnapshot[];
+  /** 由 @image 命令产生的块级图片（相对 Canvas 内边距的坐标） */
+  images?: LayoutImageBlock[];
 }

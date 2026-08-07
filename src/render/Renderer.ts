@@ -51,6 +51,9 @@ export class Renderer {
   /** #preview-bg 宿主背景层（所有背景最终落到这里，画布保持透明） */
   private hostBgEl: HTMLElement | null = null;
 
+  /** 图片叠加层（@image 命令渲染为 DOM <img>，避免 p5 同步加载复杂度） */
+  private imageLayerEl: HTMLElement | null = null;
+
   /** Canvas 内边距 */
   private readonly canvasPadding = { x: 40, y: 60 };
 
@@ -61,6 +64,7 @@ export class Renderer {
     this.containerEl = containerEl;
     this.hostBgEl = containerEl.querySelector<HTMLElement>('#preview-bg');
     this.initP5();
+    this.initImageLayer();
     this.listenToEvents();
     // 首帧背景：此时尚未收到 sceneData，回退到主题表面（applySceneBackground 内部处理 null）
     this.applySceneBackground();
@@ -191,6 +195,7 @@ export class Renderer {
       this.reuseParticles(snapshot);
     }
 
+    this.syncImageLayer(snapshot);
     this.currentSnapshot = snapshot;
   }
 
@@ -491,6 +496,47 @@ export class Renderer {
     this.tooltipEl.id = 'sushiml-tooltip';
     this.tooltipEl.className = 'sushiml-tooltip';
     this.containerEl.appendChild(this.tooltipEl);
+  }
+
+  /**
+   * 初始化图片叠加层（@image 命令输出 DOM <img>）
+   */
+  private initImageLayer(): void {
+    this.imageLayerEl = document.createElement('div');
+    this.imageLayerEl.className = 'sushiml-image-layer';
+    this.imageLayerEl.style.position = 'absolute';
+    this.imageLayerEl.style.left = '0';
+    this.imageLayerEl.style.top = '0';
+    this.imageLayerEl.style.width = '100%';
+    this.imageLayerEl.style.height = '100%';
+    this.imageLayerEl.style.pointerEvents = 'none';
+    this.imageLayerEl.style.overflow = 'hidden';
+    this.containerEl.appendChild(this.imageLayerEl);
+  }
+
+  /**
+   * 根据排版快照同步图片叠加层
+   */
+  private syncImageLayer(snapshot: LayoutSnapshot): void {
+    if (!this.imageLayerEl) return;
+    this.imageLayerEl.innerHTML = '';
+
+    const images = snapshot.images ?? [];
+    for (const img of images) {
+      const el = document.createElement('img');
+      el.src = img.url;
+      el.alt = img.alt || '';
+      el.className = 'sushiml-image-block';
+      el.style.position = 'absolute';
+      el.style.left = `${img.x + this.canvasPadding.x}px`;
+      el.style.top = `${img.y + this.canvasPadding.y}px`;
+      el.style.width = `${Math.max(img.width, 0)}px`;
+      el.style.height = `${Math.max(img.height, 0)}px`;
+      el.style.objectFit = 'contain';
+      el.style.objectPosition = 'left top';
+      el.style.pointerEvents = 'auto';
+      this.imageLayerEl.appendChild(el);
+    }
   }
 
   /**

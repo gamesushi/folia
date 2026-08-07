@@ -19,6 +19,7 @@ import './theme.css';
 import './style.css';
 import { loadFont, FONT_CONFIG } from './infrastructure/FontLoader';
 import { SushiMLStoryManager } from './sushiml/bridge';
+import { parseYamlStyle } from './sushiml/styleParser';
 import { LayoutEngine } from './core/LayoutEngine';
 import { Renderer } from './render/Renderer';
 import { emitter, debounce } from './core/EventBus';
@@ -29,13 +30,25 @@ import { AIPanel } from './ui/AIPanel';
 import { HostEffects } from './ui/HostEffects';
 import { OutlinePanel } from './ui/OutlinePanel';
 import { GlossaryPanel } from './ui/GlossaryPanel';
+import { StylePanel } from './editor/StylePanel';
 import { AssetPanel } from './ui/AssetPanel';
 import { ProblemsPanel, type Problem } from './ui/ProblemsPanel';
 import { initThemeSwitcher } from './ui/ThemeSwitcher';
 import { initStageBackgroundPanel } from './ui/StageBackgroundPanel';
 import { gameStore } from './store/gameStore';
 import { buildStandaloneHtml } from './player/exportHtml';
+import { parseSushiML } from './sushiml/parser';
+import { exportSSML } from './sushiml/export';
 import demoSource from './stories/demo.sushi?raw';
+import yueluowaSource from './stories/yueluowa.sushi?raw';
+import yueluowaStyleSource from './stories/yueluowa.sushi-style?raw';
+
+// 故事注册表：新增故事只需在这里添加一行
+const STORIES: Array<{ id: string; name: string; source: string }> = [
+  { id: 'yueluowa', name: '月落洼 · 局外人档案', source: yueluowaSource },
+  { id: 'demo', name: '演示：文字的海洋', source: demoSource },
+];
+const DEFAULT_STORY = STORIES[0];
 
 // ============================================================
 // DOM 工具
@@ -72,7 +85,10 @@ async function init(): Promise<void> {
   const cssFont = `${FONT_CONFIG.size}px "${family}"`;
 
   // 2. 叙事管理器
-  const storyManager = new SushiMLStoryManager(demoSource);
+  const storyManager = new SushiMLStoryManager(DEFAULT_STORY.source);
+
+  // 2.1 Phase 5：自动加载默认故事的外置样式表，使渲染层真正消费词级 / mood 样式规则
+  storyManager.setStyle(parseYamlStyle(yueluowaStyleSource));
 
   // 3. 渲染器 + 宿主效果（@bg_show / @bgm_play）
   const previewCanvas = $('preview-canvas');
@@ -151,8 +167,24 @@ async function init(): Promise<void> {
     }
   };
 
-  const editor = new EditorPanel($('editor-mount'), demoSource, (content) => {
+  const editor = new EditorPanel($('editor-mount'), DEFAULT_STORY.source, (content) => {
     applySource(content);
+  });
+
+  // 2.5 故事切换器：在 Studio 中切换内置故事
+  const storySelect = $('story-select') as HTMLSelectElement;
+  for (const story of STORIES) {
+    const opt = document.createElement('option');
+    opt.value = story.id;
+    opt.textContent = story.name;
+    storySelect.appendChild(opt);
+  }
+  storySelect.value = DEFAULT_STORY.id;
+  storySelect.addEventListener('change', () => {
+    const story = STORIES.find((s) => s.id === storySelect.value);
+    if (!story) return;
+    editor.setContent(story.source);
+    applySource(story.source);
   });
 
   // 0.5 预览舞台背景设置面板（三层模型：背景写入场景 frontmatter 的 bg:）
@@ -184,9 +216,30 @@ async function init(): Promise<void> {
   });
   emitter.on('sushi:sceneData', (data) => glossary.update(data));
 
+  // 2.2 Phase 5：样式编辑面板（原本是死代码，此处接线使其生效）
+  const stylePanel = new StylePanel('style-mount');
+  stylePanel.setStoryManager(storyManager);
+  stylePanel.loadStyle(yueluowaStyleSource);
+  stylePanel.onStyleApply((style) => {
+    storyManager.setStyle(style);
+    safeRun(() => storyManager.advance());
+  });
+
   $('btn-apply').addEventListener('click', () => applySource(editor.getContent()));
   $('btn-restart').addEventListener('click', () => safeRun(() => storyManager.restart()));
   $('btn-export').addEventListener('click', () => void exportHtml5(editor.getContent()));
+
+  // 2.6 内容层零渲染导出（TTS / 终端）：把当前故事导出为 SSML，不触发任何渲染
+  $('btn-export-tts').addEventListener('click', () => {
+    try {
+      const doc = parseSushiML(editor.getContent());
+      const ssml = exportSSML(doc, { title: storySelect.value });
+      downloadText(`${storySelect.value}.ssml`, ssml, 'application/ssml+xml');
+      toast('已导出 SSML 台词脚本（内容层零渲染）');
+    } catch (err) {
+      toast(`导出失败：${err instanceof Error ? err.message : String(err)}`, true);
+    }
+  });
 
   // 8. 状态联动：徽标 + 大纲高亮 + 排版重建
   emitter.on('story:stateChange', ({ state }) => {
@@ -278,6 +331,19 @@ async function exportHtml5(source: string): Promise<void> {
     console.error(err);
     toast(`导出失败：${err instanceof Error ? err.message : String(err)}`, true);
   }
+}
+
+/** 通用文本下载：创建 Blob 并通过临时锚点触发下载（零依赖） */
+function downloadText(filename: string, content: string, mime: string): void {
+  const blob = new Blob([content], { type: `${mime};charset=utf-8` });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 /** 轻量提示条 */

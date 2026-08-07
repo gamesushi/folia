@@ -180,6 +180,7 @@ export const KNOWN_COMMANDS: ReadonlySet<string> = new Set([
   'bgm_play',
   'bgm_pause',
   'bgm_stop',
+  'image',
 ]);
 
 /** 一个场景 */
@@ -247,6 +248,12 @@ export interface CharMeta {
   enterEffect?: string;
   /** [[词语|注释]] 中的注释文本 */
   annotation?: string;
+  /** 是否为图片占位字素（@image 命令） */
+  isImage?: boolean;
+  /** 图片 URL */
+  imageUrl?: string;
+  /** 图片替代文本 */
+  imageAlt?: string;
 }
 
 // ============================================================

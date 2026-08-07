@@ -93,6 +93,9 @@ export const WordStateEffects: Record<string, StateEffectFn> = {
 // ============================================================
 
 export const MoodEffects: Record<string, StateEffectFn> = {
+  /** 完全静止：无任何 idle 偏移（不含透明度呼吸），用于不需要浮动特效的剧本 */
+  'still': () => ZERO_OFFSET,
+
   /** 平静：微弱透明度呼吸 */
   'default': ({ p }, ax) => ({
     dx: 0,

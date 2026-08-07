@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#201010"/>
+      <stop offset="100%" stop-color="#0a0505"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg)" rx="12"/>
+
+  <text x="400" y="42" text-anchor="middle" fill="#d4b8b8" font-size="22" font-family="Noto Sans SC, sans-serif" font-weight="600">现场 · 尸体分布</text>
+  <line x1="280" y1="54" x2="520" y2="54" stroke="#6a4b4b" stroke-width="1.5"/>
+
+  <!-- 男宿院 -->
+  <rect x="40" y="100" width="220" height="160" fill="#2a1a1a" stroke="#7a5b5b" stroke-width="2" rx="6" filter="url(#shadow)"/>
+  <text x="150" y="150" text-anchor="middle" fill="#c9b8b8" font-size="16" font-family="Noto Sans SC, sans-serif">男宿院外草丛</text>
+  <circle cx="150" cy="190" r="18" fill="#6a3b3b" stroke="#c9b8b8" stroke-width="2"/>
+  <text x="150" y="196" text-anchor="middle" fill="#fff" font-size="12" font-family="Noto Sans SC, sans-serif">吾特</text>
+
+  <!-- 女宿院 -->
+  <rect x="540" y="100" width="220" height="160" fill="#2a1a1a" stroke="#7a5b5b" stroke-width="2" rx="6" filter="url(#shadow)"/>
+  <text x="650" y="150" text-anchor="middle" fill="#c9b8b8" font-size="16" font-family="Noto Sans SC, sans-serif">女宿院五号房前</text>
+  <circle cx="650" cy="190" r="18" fill="#6a3b3b" stroke="#c9b8b8" stroke-width="2"/>
+  <text x="650" y="196" text-anchor="middle" fill="#fff" font-size="12" font-family="Noto Sans SC, sans-serif">伍艾菲</text>
+
+  <!-- 石屋/发电机 -->
+  <rect x="40" y="300" width="220" height="160" fill="#221515" stroke="#6a4b4b" stroke-width="2" rx="6" filter="url(#shadow)"/>
+  <text x="150" y="350" text-anchor="middle" fill="#c9b8b8" font-size="16" font-family="Noto Sans SC, sans-serif">石屋发电机旁</text>
+  <circle cx="150" cy="390" r="18" fill="#6a3b3b" stroke="#c9b8b8" stroke-width="2"/>
+  <text x="150" y="396" text-anchor="middle" fill="#fff" font-size="12" font-family="Noto Sans SC, sans-serif">睿司</text>
+
+  <!-- 仓库小路 -->
+  <rect x="540" y="300" width="220" height="160" fill="#221515" stroke="#6a4b4b" stroke-width="2" rx="6" filter="url(#shadow)"/>
+  <text x="650" y="350" text-anchor="middle" fill="#c9b8b8" font-size="16" font-family="Noto Sans SC, sans-serif">仓库通往别馆小路</text>
+  <circle cx="650" cy="390" r="18" fill="#6a3b3b" stroke="#c9b8b8" stroke-width="2"/>
+  <text x="650" y="396" text-anchor="middle" fill="#fff" font-size="12" font-family="Noto Sans SC, sans-serif">尔芙</text>
+
+  <!-- 主人房 -->
+  <rect x="290" y="300" width="220" height="160" fill="#241818" stroke="#6a4b4b" stroke-width="2" rx="6" filter="url(#shadow)"/>
+  <text x="400" y="350" text-anchor="middle" fill="#c9b8b8" font-size="16" font-family="Noto Sans SC, sans-serif">主人房书案前</text>
+  <circle cx="400" cy="390" r="18" fill="#6a3b3b" stroke="#c9b8b8" stroke-width="2"/>
+  <text x="400" y="396" text-anchor="middle" fill="#fff" font-size="12" font-family="Noto Sans SC, sans-serif">安季奚</text>
+
+  <!-- 中央庭院 -->
+  <rect x="290" y="100" width="220" height="160" fill="#2a1a1a" stroke="#5a4b4b" stroke-width="1.5" stroke-dasharray="6,4" rx="6"/>
+  <text x="400" y="185" text-anchor="middle" fill="#9a8b8b" font-size="14" font-family="Noto Sans SC, sans-serif">前院通道</text>
+
+  <!-- 连接线 -->
+  <line x1="260" y1="180" x2="290" y2="180" stroke="#5a4b4b" stroke-width="2"/>
+  <line x1="510" y1="180" x2="540" y2="180" stroke="#5a4b4b" stroke-width="2"/>
+  <line x1="400" y1="260" x2="400" y2="300" stroke="#5a4b4b" stroke-width="2"/>
+</svg>

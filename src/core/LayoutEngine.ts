@@ -1,8 +1,11 @@
 import { prepareWithSegments, layoutWithLines } from '@chenglou/pretext';
 import type { PreparedTextWithSegments, LayoutCursor } from '@chenglou/pretext';
 import { measureContext } from '../infrastructure/MeasureContext';
-import type { LayoutSnapshot, GlyphData, LayoutLineSnapshot } from '../types/layout';
+import type { LayoutSnapshot, GlyphData, LayoutLineSnapshot, LayoutImageBlock } from '../types/layout';
 import type { CharMeta } from '../sushiml/types';
+
+/** 图片块的默认高度（px），与渲染层约定一致 */
+const IMAGE_BLOCK_HEIGHT = 200;
 
 /**
  * Pretext 排版引擎
@@ -91,6 +94,9 @@ export class LayoutEngine {
           wordColor: meta?.wordColor,
           enterEffect: meta?.enterEffect,
           annotation: meta?.annotation,
+          isImage: meta?.isImage,
+          imageUrl: meta?.imageUrl,
+          imageAlt: meta?.imageAlt,
         });
         cursorX += charWidth;
       });
@@ -103,7 +109,60 @@ export class LayoutEngine {
       };
     });
 
-    return { sceneId, mood, lines: snapshotLines };
+    // 4. 处理 @image 图片块：为每个图片占位行腾出固定高度的显示区域，
+    //    并同步下移后续文本行，避免文字与图片重叠。
+    const { lines: shiftedLines, images } = this.applyImageBlocks(
+      snapshotLines,
+      containerWidth,
+      lineHeight
+    );
+
+    return { sceneId, mood, lines: shiftedLines, images };
+  }
+
+  /**
+   * 处理图片占位行：
+   * - 每个仅含图片占位字素的行（或行中任意图片占位）会被扩展为 IMAGE_BLOCK_HEIGHT 高的图片块
+   * - 后续所有行向下平移，保证文本不重叠
+   */
+  private static applyImageBlocks(
+    lines: LayoutLineSnapshot[],
+    containerWidth: number,
+    lineHeight: number
+  ): { lines: LayoutLineSnapshot[]; images: LayoutImageBlock[] } {
+    const images: LayoutImageBlock[] = [];
+    const result: LayoutLineSnapshot[] = [];
+    let yOffset = 0;
+
+    for (const line of lines) {
+      const shiftedLine: LayoutLineSnapshot = {
+        ...line,
+        y: line.y + yOffset,
+        glyphs: line.glyphs.map((g) => ({ ...g, y: g.y + yOffset })),
+      };
+
+      // 检测行内图片占位（通常一行只放一个 @image）
+      const imgGlyph = shiftedLine.glyphs.find((g) => g.isImage);
+      if (imgGlyph?.imageUrl) {
+        images.push({
+          url: imgGlyph.imageUrl,
+          alt: imgGlyph.imageAlt,
+          x: 0,
+          y: shiftedLine.y,
+          width: containerWidth,
+          height: IMAGE_BLOCK_HEIGHT,
+        });
+        // 占位字素本身不需要被渲染为粒子，从输出 glyph 中移除
+        shiftedLine.glyphs = shiftedLine.glyphs.filter((g) => !g.isImage);
+        shiftedLine.text = shiftedLine.text.replace(/\uFFFC/g, '');
+        // 该行高度扩展为图片块高度
+        yOffset += IMAGE_BLOCK_HEIGHT - lineHeight;
+      }
+
+      result.push(shiftedLine);
+    }
+
+    return { lines: result, images };
   }
 
   /**

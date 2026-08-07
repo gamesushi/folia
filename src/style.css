@@ -570,6 +570,18 @@ html, body {
   max-width: 260px;
 }
 
+.sushiml-image-layer {
+  z-index: 5;
+}
+
+.sushiml-image-block {
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(2px);
+  transition: opacity 0.3s ease;
+}
+
 #preview-choices {
   padding: 10px 16px;
   display: flex;

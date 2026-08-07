@@ -83,6 +83,11 @@ export class HostEffects {
         }
         break;
 
+      case 'image':
+        // 图片由 Renderer 的图片叠加层处理（消费 LayoutSnapshot.images），
+        // 宿主命令层无需额外动作。
+        break;
+
       default:
         console.warn(`未知宿主命令: @${name}`);
     }

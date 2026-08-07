@@ -1,0 +1,24 @@
+# 月落洼 外置样式表（Phase 5 演示）
+# 词级颜色规则会被渲染层实际消费：标记词以对应颜色呈现
+# mood/global 级 typewriter 覆盖影响逐字打字速度
+
+global:
+  typewriter: 45ms
+
+words:
+  月落洼: { color: "#c8a24a" }
+  时珞庄: { color: "#c8a24a" }
+  安季奚: { color: "#d9534f" }
+  吾特: { color: "#d9534f" }
+  安梧: { color: "#5bc0de" }
+  睿司: { color: "#7ec8a0" }
+  尔芙: { color: "#e8a0bf" }
+  伍艾菲: { color: "#b58eda" }
+  老张: { color: "#9aa0a6" }
+  局外人: { color: "#f0ad4e" }
+  并蒂莲: { color: "#e8a0bf" }
+  割肉刀: { color: "#d9534f" }
+  绿色茶杯: { color: "#7ec8a0" }
+
+moods:
+  still: { typewriter: 45ms }

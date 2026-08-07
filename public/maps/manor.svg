@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a2228"/>
+      <stop offset="100%" stop-color="#0d1215"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" rx="12"/>
+
+  <!-- 标题 -->
+  <text x="400" y="42" text-anchor="middle" fill="#d4c5b0" font-size="22" font-family="Noto Sans SC, sans-serif" font-weight="600">时珞庄 · 总平面图</text>
+  <line x1="280" y1="54" x2="520" y2="54" stroke="#5a6b72" stroke-width="1.5"/>
+
+  <!-- 主院 -->
+  <rect x="300" y="120" width="200" height="140" fill="#2a333a" stroke="#8a9ba3" stroke-width="2" rx="6" filter="url(#shadow)"/>
+  <text x="400" y="195" text-anchor="middle" fill="#c9d4da" font-size="18" font-family="Noto Sans SC, sans-serif">主院</text>
+  <text x="400" y="220" text-anchor="middle" fill="#8a9ba3" font-size="12" font-family="Noto Sans SC, sans-serif">议事 / 起居</text>
+
+  <!-- 男宿院 -->
+  <rect x="60" y="120" width="180" height="140" fill="#252e34" stroke="#7a8b93" stroke-width="2" rx="6" filter="url(#shadow)"/>
+  <text x="150" y="195" text-anchor="middle" fill="#c9d4da" font-size="16" font-family="Noto Sans SC, sans-serif">男宿院</text>
+  <text x="150" y="215" text-anchor="middle" fill="#8a9ba3" font-size="11" font-family="Noto Sans SC, sans-serif">吾特 · 睿司 · 安梧</text>
+
+  <!-- 女宿院 -->
+  <rect x="560" y="120" width="180" height="140" fill="#252e34" stroke="#7a8b93" stroke-width="2" rx="6" filter="url(#shadow)"/>
+  <text x="650" y="195" text-anchor="middle" fill="#c9d4da" font-size="16" font-family="Noto Sans SC, sans-serif">女宿院</text>
+  <text x="650" y="215" text-anchor="middle" fill="#8a9ba3" font-size="11" font-family="Noto Sans SC, sans-serif">伍艾菲 · 尔芙</text>
+
+  <!-- 仓库 -->
+  <rect x="60" y="320" width="140" height="100" fill="#222b31" stroke="#6a7b83" stroke-width="2" rx="6" filter="url(#shadow)"/>
+  <text x="130" y="375" text-anchor="middle" fill="#c9d4da" font-size="15" font-family="Noto Sans SC, sans-serif">仓库</text>
+
+  <!-- 厨房 -->
+  <rect x="240" y="320" width="140" height="100" fill="#222b31" stroke="#6a7b83" stroke-width="2" rx="6" filter="url(#shadow)"/>
+  <text x="310" y="375" text-anchor="middle" fill="#c9d4da" font-size="15" font-family="Noto Sans SC, sans-serif">厨房</text>
+
+  <!-- 禁闭室 -->
+  <rect x="600" y="320" width="140" height="100" fill="#2a2228" stroke="#8a6b73" stroke-width="2" stroke-dasharray="6,4" rx="6" filter="url(#shadow)"/>
+  <text x="670" y="375" text-anchor="middle" fill="#d4b8c0" font-size="15" font-family="Noto Sans SC, sans-serif">禁闭室</text>
+
+  <!-- 别馆小路 -->
+  <path d="M 130 420 Q 130 470 400 470 Q 670 470 670 420" fill="none" stroke="#5a6b72" stroke-width="2" stroke-dasharray="8,6"/>
+  <text x="400" y="460" text-anchor="middle" fill="#9aaab0" font-size="12" font-family="Noto Sans SC, sans-serif">通往林中别馆的小路</text>
+
+  <!-- 连接通道 -->
+  <line x1="240" y1="190" x2="300" y2="190" stroke="#5a6b72" stroke-width="3"/>
+  <line x1="500" y1="190" x2="560" y2="190" stroke="#5a6b72" stroke-width="3"/>
+  <line x1="400" y1="260" x2="400" y2="320" stroke="#5a6b72" stroke-width="3"/>
+
+  <!-- 图例 -->
+  <text x="60" y="86" fill="#9aaab0" font-size="12" font-family="Noto Sans SC, sans-serif">图例：虚线框 = 禁闭 / 特殊用途</text>
+</svg>
