@@ -29,3 +29,9 @@ sushibook-demo.html
 *.njsproj
 *.sln
 *.sw?
+
+# 旧版 Studio 产物与浏览器测试输出
+dist-studio
+dist-e2e
+test-results
+playwright-report

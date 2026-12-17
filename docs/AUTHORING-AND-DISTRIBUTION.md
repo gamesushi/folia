@@ -10,6 +10,8 @@ Import Markdown/TXT/EPUB -> detect book structure -> extract entities -> annotat
 Hand-authored `book.yaml`, `chapters/*.md`, `entities/*.yaml` + local static build. It is enough to have a source-edit workflow via files/IDE. Full Studio/WYSIWYG is NOT an MVP blocker. Legacy CodeMirror can be reused in a later phase.
 
 ## Proposed CLI (only implement when scoped)
+Only validation exists today: `npm run book:check` (add `--json` for machine-readable diagnostics, `--strict` to fail on warnings). The commands below are proposals.
+
 ~~~sh
 folia init
 folia import

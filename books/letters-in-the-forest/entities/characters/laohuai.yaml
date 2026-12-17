@@ -1,0 +1,12 @@
+id: character/laohuai
+type: character
+name: 老槐
+summary: 灰雀驿的老驿长。腿脚不好，记性很好，那支烟斗很少真的点着。
+facts:
+  - label: 口头禅
+    value: 等你碰到就知道了
+relations:
+  - target: location/huique
+    label: 守了半辈子的驿站
+  - target: character/linyao
+    label: 见习信使

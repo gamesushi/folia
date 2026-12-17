@@ -1,33 +1,26 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
-import tailwindcss from '@tailwindcss/vite';
+import { booksPlugin } from './tools/book-plugin';
+
+/**
+ * 阅读器（产品主入口）。旧版 Studio 使用 vite.studio.config.ts。
+ *
+ * READER_EXTRA_BOOKS：额外编译的书籍目录，逗号分隔。仅供浏览器测试加载故障样书。
+ */
+const extraBooks = (process.env.READER_EXTRA_BOOKS ?? '').split(',').filter(Boolean);
 
 export default defineConfig({
-  plugins: [tailwindcss()],
-  assetsInclude: ['**/*.sushi'],
+  // 相对路径：同一份产物可部署在任意子路径下
+  base: './',
+  // public/ 属于旧版 Studio，不进入阅读器产物
+  publicDir: false,
+  plugins: [booksPlugin(['books/letters-in-the-forest', ...extraBooks])],
   build: {
-    // B14：生产包默认 1.5MB 无分割，拆分大依赖并放宽告警阈值。
-    // 注意 Vite 8 (Rolldown) 的 manualChunks 仅支持函数形式。
-    chunkSizeWarningLimit: 1200,
-    rollupOptions: {
-      output: {
-        manualChunks(id: string): string | void {
-          if (id.includes('node_modules/p5')) return 'p5';
-          if (id.includes('node_modules/@codemirror') || id.includes('node_modules/@lezer')) {
-            return 'codemirror';
-          }
-          if (
-            id.includes('node_modules/zustand') ||
-            id.includes('node_modules/mitt') ||
-            id.includes('node_modules/@chenglou')
-          ) {
-            return 'vendor';
-          }
-        },
-      },
-    },
+    // 不把 SVG 等资源内联成 data: URI，便于部署方启用严格的内容安全策略
+    assetsInlineLimit: 0,
+    modulePreload: { polyfill: false },
   },
   test: {
-    exclude: ['**/node_modules/**', '**/dist/**'],
+    exclude: ['**/node_modules/**', '**/dist*/**', 'tests/e2e/**'],
   },
 });

@@ -1,0 +1,12 @@
+id: location/huique
+type: location
+name: 灰雀驿
+summary: 林子边上最后一座驿站。一间屋，一个院子，檐下挂着一只信箱。
+facts:
+  - label: 规矩
+    value: 信不过夜，信不问来处，暖的信要亲手送到
+relations:
+  - target: character/laohuai
+    label: 驿长
+  - target: character/linyao
+    label: 见习信使

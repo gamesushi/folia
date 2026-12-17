@@ -1,152 +1,18 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="SushiBook Studio - 生命感文案创作工具" />
-  <title>SushiBook Studio</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <!-- 尽早套用已保存主题，避免首屏闪烁；默认走 daisyUI 的 --default(light) -->
-  <script>
-    try {
-      var t = localStorage.getItem('sushibook-theme');
-      if (t) document.documentElement.setAttribute('data-theme', t);
-    } catch (e) {}
-  </script>
-</head>
-<body>
-  <div id="app">
-
-    <!-- 错误横幅（初始化致命错误用） -->
-    <div id="error-banner" role="alert"></div>
-
-    <!-- 加载画面 -->
-    <div id="loading-screen">
-      <div class="loading-glyph">寿</div>
-      <div class="loading-text">正在加载字体与故事…</div>
-    </div>
-
-    <!-- ===== 三栏：侧栏 | 编辑 | 预览 ===== -->
-    <div id="studio-layout">
-
-      <!-- ======== 左侧栏：资产 + 节点大纲 ======== -->
-      <div id="sidebar">
-        <div class="sidebar-section" id="asset-section">
-          <div class="sidebar-header">
-            <span class="sidebar-title">▾ 资源管理器</span>
-            <button id="btn-asset-add" class="btn-icon" title="添加资产（URL/颜色/渐变）">＋</button>
-          </div>
-          <div id="asset-list"></div>
-        </div>
-
-        <div class="sidebar-section" id="outline-section">
-          <div class="sidebar-header">
-            <span class="sidebar-title">▾ 节点</span>
-            <span id="outline-count" class="sidebar-count">0</span>
-          </div>
-          <div id="outline-list"></div>
-        </div>
-
-        <div class="sidebar-section" id="glossary-section">
-          <div class="sidebar-header">
-            <span class="sidebar-title">▾ 词汇表</span>
-            <span id="glossary-count" class="sidebar-count">0</span>
-          </div>
-          <div id="glossary-list"></div>
-        </div>
-
-        <div class="sidebar-section" id="style-section">
-          <div class="sidebar-header">
-            <span class="sidebar-title">▾ 样式表</span>
-          </div>
-          <div id="style-mount"></div>
-        </div>
-      </div>
-
-      <!-- ======== 中间：SushiML 编辑器 ======== -->
-      <div id="editor-pane">
-        <div id="editor-header">
-          <div class="editor-header-left">
-            <span class="header-title">📝 SushiML</span>
-            <span id="status-chip" class="status-chip ok">✓ 校验通过</span>
-          </div>
-          <div class="editor-actions">
-            <select id="story-select" class="theme-select" title="切换故事" aria-label="切换故事"></select>
-            <select id="theme-select" class="theme-select" title="切换界面主题" aria-label="切换界面主题"></select>
-            <button id="btn-ai" class="btn-accent" title="用 AI 生成分支故事">✨ AI 生成</button>
-            <button id="btn-export" class="btn-ghost" title="导出为可双击独立打开的 HTML5 网页">⬇ 导出 HTML5</button>
-            <button id="btn-export-tts" class="btn-ghost" title="零渲染导出内容层为 SSML（供 TTS / 终端消费）">⬇ 导出台词(SSML)</button>
-            <button id="btn-apply" class="btn-primary" title="应用到预览（Ctrl+Enter）">▶ 应用</button>
-          </div>
-        </div>
-        <div id="editor-mount"></div>
-        <div id="problems-panel">
-          <div id="problems-header">
-            <span class="header-title">▾ 问题</span>
-            <span id="problems-status">语法 + 语义校验通过</span>
-          </div>
-          <div id="problems-list"></div>
-        </div>
-      </div>
-
-      <!-- 分栏拖拽条 -->
-      <div id="split-bar"></div>
-
-      <!-- ======== 右侧：预览 + 指令面板 ======== -->
-      <div id="right-pane">
-        <div id="preview-section">
-          <div id="preview-header">
-            <span class="header-title">👁 预览</span>
-            <div id="preview-badges">
-              <span id="badge-scene" class="badge">START</span>
-              <span id="badge-mood" class="badge badge-mood">default</span>
-              <button id="btn-stage-bg" class="btn-ghost btn-restart" title="舞台背景设置">🎨 背景</button>
-              <button id="btn-restart" class="btn-ghost btn-restart" title="清档重开预览">↻ 重开预览</button>
-            </div>
-          </div>
-          <div id="stage-bg-panel" class="stage-bg-panel hidden">
-            <div class="stage-bg-row">
-              <span class="stage-bg-label">作用域</span>
-              <select id="stage-bg-scope" class="stage-bg-input" title="应用到当前场景还是整本书">
-                <option value="scene">本场景</option>
-                <option value="all">全部场景（统一）</option>
-              </select>
-            </div>
-            <div class="stage-bg-row">
-              <span class="stage-bg-label">颜色</span>
-              <input type="color" id="stage-bg-color" value="#ffffff" />
-            </div>
-            <div class="stage-bg-row">
-              <span class="stage-bg-label">图片 URL</span>
-              <input type="text" id="stage-bg-image" class="stage-bg-input" placeholder="https://example.com/bg.jpg" />
-            </div>
-            <div class="stage-bg-row">
-              <span class="stage-bg-label">预设</span>
-              <div id="stage-bg-presets" class="stage-bg-presets"></div>
-            </div>
-            <div class="stage-bg-row stage-bg-actions">
-              <button type="button" id="stage-bg-apply" class="btn-primary">应用</button>
-              <button type="button" id="stage-bg-clear" class="btn-ghost btn-restart">清除</button>
-            </div>
-          </div>
-          <div id="preview-canvas">
-            <div id="preview-bg"></div>
-          </div>
-          <div id="preview-choices"></div>
-        </div>
-
-        <div id="directive-section">
-          <div id="directive-header">
-            <span class="header-title">🎬 指令面板</span>
-            <span class="header-hint">点击插入到编辑器光标处 · 悬停查看说明</span>
-          </div>
-          <div id="directive-panel"></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <script type="module" src="/src/main.ts"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ede5d0" />
+    <!-- 默认打开的书，对应 vite.config.ts 中编译的书籍目录名 -->
+    <meta name="reader-book" content="letters-in-the-forest" />
+    <title>Folia</title>
+    <link rel="icon" href="./src/app/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./src/app/reader.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript><p class="notice">阅读器需要启用 JavaScript 才能显示这本书。</p></noscript>
+    <script type="module" src="./src/app/main.ts"></script>
+  </body>
 </html>

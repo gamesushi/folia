@@ -1,0 +1,15 @@
+id: character/linyao
+type: character
+name: 林遥
+aliases: [小信使]
+summary: 灰雀驿的见习信使，十六岁。脚程快，爱刨根问底，把每一封信都当成要紧事。
+facts:
+  - label: 差事
+    value: 扫院子、补邮袋，偶尔送信
+  - label: 随身
+    value: 一只补过三次的邮袋
+relations:
+  - target: location/huique
+    label: 当差的地方
+  - target: character/laohuai
+    label: 带她入行的人

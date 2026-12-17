@@ -1,0 +1,11 @@
+id: item/yingtong
+type: item
+name: 萤铜灯
+aliases: [灯]
+summary: 一盏没有灯芯、也没有油的铜灯，罩子里只有一小团光。
+facts:
+  - label: 用法
+    value: 站定，拢住灯罩，真心想让它亮
+relations:
+  - target: location/jiuta
+    label: 它记得的路

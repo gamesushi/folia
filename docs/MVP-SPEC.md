@@ -1,6 +1,6 @@
 # Folia MVP — product contract
 
-**Decision date:** 2026-12-17. **State:** planned, not yet implemented/verified.  
+**Decision date:** 2026-12-17. **State:** implemented on `feat/reader-mvp`; per-item evidence in [PROGRESS.md](PROGRESS.md).  
 **Purpose:** one shareable web reading experience demonstrating why Folia differs from a plain Markdown renderer.
 
 ## MVP outcome

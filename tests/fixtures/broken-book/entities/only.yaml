@@ -1,0 +1,7 @@
+id: character/only
+type: character
+name: 唯一条目
+summary: 唯一存在的条目。
+portrait: assets/none.png
+relations:
+  - { target: character/none, label: 不存在 }

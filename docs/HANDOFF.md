@@ -2,30 +2,40 @@
 
 > **Goal:** another person or Codex agent can work without chat history. This file intentionally separates the v2 design from actual legacy repository state.
 
-## Current snapshot
+## Current snapshot (2026-12-16)
 - GitHub: https://github.com/gamesushi/folia (private at inspection).
 - Brand: **Folia is a provisional working name**, company GameSushi.
-- Current default branch at audit: `feat/content-export-and-style`, HEAD `87a23940984c4412d6e31acecf5b9ebddf16595d`.
-- Actual implementation: legacy SushiBook Studio with scene/choice logic, p5 character particles, CodeMirror, style/theme UI, SSML/terminal/JSON export and HTML scene player.
-- Folia 2.0 **is a planned redesign**, and the new continuous DOM book reader/MVP are not verified implemented.
+- Default branch: `feat/content-export-and-style`, HEAD `28e813e` (documentation PR #1 is merged).
+- Reader MVP: branch `feat/reader-mvp`, built on that HEAD. Not merged; needs owner review.
+- `npm run dev` / `npm run build` are the new reader. The legacy Studio runs with `npm run dev:studio` at `/studio.html`; its source is unchanged.
 - Read `AGENTS.md`, `docs/PROGRESS.md`, `docs/MVP-SPEC.md`, `docs/DECISIONS.md` first.
 
 ## First tasks (strict order)
-1. Verify branch, clean working tree, recent commits and unmerged work; inspect existing scripts.
-2. Run `npm ci`, `npm run typecheck`, `npm test`, `npm run build` locally, record results, do not assume historical claims still hold.
-3. Preserve legacy history; use a feature branch/PR for the v2 reader, no destructive resets.
-4. Implement **M01 + M02** first; make a 3-chapter Markdown example with selectable semantic DOM paragraphs.
-5. Then navigation, persistence and settings (M03–M06).
-6. Only after reader works add entity card, manual pinyin ruby, one fire cue and optional audio (M07–M11).
-7. Verify static build/mobile/accessibility, update `docs/PROGRESS.md` with precise evidence before handoff.
+1. Verify branch, clean working tree, recent commits and unmerged work.
+2. Run `npm ci`, `npm run typecheck`, `npm test`, `npm run build`, then `npx playwright install` and `npm run test:e2e`. Compare with the counts in PROGRESS.md.
+3. Open the built reader on a real phone and walk through "Acceptance walkthrough" in [MVP-SPEC.md](MVP-SPEC.md).
+4. Take the first open item under "Next action" in [PROGRESS.md](PROGRESS.md).
+
+## How the reader fits together
+~~~
+books/<slug>/  --tools/book-plugin.ts-->  dist/books/<slug>/book.json + referenced assets
+                 (src/compiler)                         |
+                                                        v
+index.html -> src/app/main.ts -> src/reader/reader.ts (controller)
+                                   |- renderBook.ts      Book -> semantic DOM
+                                   |- viewport.ts        scroll position <-> ReadingAnchor
+                                   |- storage.ts         settings, progress, bookmarks
+                                   |- ui/                toolbar, contents, settings, toast
+                                   |- ../knowledge/      entity card
+                                   `- ../immersion/      cue controller, fire, sound
+~~~
 
 ## Files worth reading
-- `package.json`, `README.md`, `src/main.ts`.
-- `src/sushiml/parser.ts`, `src/sushiml/bridge.ts`, `src/sushiml/types.ts`.
-- `src/core/LayoutEngine.ts`, `src/render/Renderer.ts`.
-- `src/ui/GlossaryPanel.ts`, `src/player/playerMain.ts`, `scripts/export-content.ts`.
-- `src/stories/demo.sushi`, `src/stories/yueluowa.sushi`.
-- Historical root SushiBook project review/restructure documents — useful for older behavior, not the new product contract.
+- Model and rules: `src/core/model/book.ts`, `anchor.ts`, `text.ts`.
+- Syntax: `src/compiler/enhancementSyntax.ts` (micromark extension), `markdown.ts` (whitelist conversion and diagnostics).
+- Behaviour: `src/reader/reader.ts`, `viewport.ts`.
+- Expected behaviour as executable examples: `tests/unit/markdown.test.ts`, `tests/e2e/*.spec.ts`.
+- Legacy, for migration only: `src/main.ts`, `src/sushiml/`, `src/core/LayoutEngine.ts`, `src/render/Renderer.ts`, `src/player/playerMain.ts`.
 
 ## Critical constraints
 - No VN branching/JS evaluation in book content.

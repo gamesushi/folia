@@ -1,0 +1,10 @@
+id: character/zhuyu
+type: character
+name: 烛羽
+summary: 住在旧塔上的鸟。说话慢，讲道理，不喜欢别人用种类称呼它。
+facts:
+  - label: 羽色
+    value: 炭灰，尾羽末梢有一线暗红
+relations:
+  - target: location/jiuta
+    label: 住处

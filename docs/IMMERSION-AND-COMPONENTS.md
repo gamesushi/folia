@@ -21,6 +21,8 @@ Separate **Effect** (one-shot), **Ambient** (persistent), **Style** (CSS present
 Candidate events: chapter enter/exit; block visible/focus; span focus/click; region enter/exit; narration cue; reader pause. For future scroll-triggered behaviors propose mid-viewport focus zone and dwell threshold, cooldown, repeat policy and no fast-scroll replay, but calibrate with real reading tests. Not a contractual milliseconds value.
 
 ## MVP effect contract
+**Implemented 2026-12-16** in `src/immersion/`. The canvas sits *behind* the prose (between layers 1 and 3), not in layer 4, so the word stays legible while it burns.
+
 One `fire` inline cue, safe/short lifetime, only on intentional interaction initially, no layout shift, disabled by reader setting and prefers-reduced-motion. Reuse legacy particle ideas only if they can be isolated from Canvas glyph renderer.
 
 ## MVP audio contract

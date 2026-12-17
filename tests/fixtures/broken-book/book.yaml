@@ -1,0 +1,13 @@
+# 故障样书：引用、资源、语法逐一出错，用来验证“只丢增强，不丢文字”。
+format: enhanced-book
+formatVersion: "0.1"
+book:
+  id: fixture.broken
+  title: 故障样书
+  language: zh-CN
+chapters:
+  - { id: broken, source: chapters/broken.md }
+  - { id: second, source: chapters/second.md }
+sounds:
+  corrupt: { source: assets/corrupt.wav }
+  absent: { source: assets/absent.wav }

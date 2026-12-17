@@ -1,11 +1,10 @@
 # Folia v2 — development progress and handoff log
 
-**Last documentation audit:** 2026-12-17  
-**Repo:** `gamesushi/folia` (private at inspection)  
-**Inspected default branch:** `feat/content-export-and-style`  
-**Inspected HEAD:** `87a23940984c4412d6e31acecf5b9ebddf16595d`  
-**Documentation work:** `docs/folia-v2-mvp-handoff` — [PR #1](https://github.com/gamesushi/folia/pull/1), **OPEN / unmerged** at documentation creation.  
-**v2 MVP overall state: PLANNED, NOT SHIPPED.**
+**Last updated:** 2026-12-16 (America/Los_Angeles)  
+**Repo:** `gamesushi/folia`  
+**Default branch:** `feat/content-export-and-style` at `28e813e` (documentation [PR #1](https://github.com/gamesushi/folia/pull/1) merged)  
+**Reader MVP branch:** `feat/reader-mvp`, commits `4b6b10f`, `2ade47a`, `b0015a9` and the documentation commit after them  
+**v2 MVP overall state: M01–M13 DONE on the branch; M14 waits for owner review and merge. Not deployed.**
 
 ## Evidence policy
 - **Done** = implementation exists and named acceptance/tests verified in a recorded environment.
@@ -26,48 +25,79 @@
 | Standalone HTML scene player | `src/player/playerMain.ts` | Legacy verified by inspection |
 | Legacy zero-render content export | `scripts/export-content.ts` | Legacy verified by inspection |
 | daisyUI / theme structure | `package.json`, `src/theme.css` | Legacy verified by inspection |
-| DOM continuous book reader | No code verified | Planned |
-| Markdown-driven book manifest | No code verified | Planned |
-| v2 entity cards | No code verified | Planned |
-| Manual ruby toggle | No code verified | Planned |
-| Isolated fire/SFX on DOM text | No code verified | Planned |
 
-**Important:** Historical documents describe earlier successful test runs (113, 122 tests etc.), but those results were not rerun in this audit and are not v2 acceptance evidence.
+Baseline rerun on 2026-12-16 at `28e813e`: typecheck, build and 149 unit tests passed. The legacy source files are unchanged since then; only the entry page and Vite config were renamed. After the rename the Studio was opened in Chromium from both its build and its dev server: canvas present, 19 nodes listed, no fatal banner, no page errors.
 
 ## MVP tracked checklist
-| ID | Task | Status | Evidence / next action |
+Evidence names refer to `describe` blocks in `tests/e2e/*.spec.ts` (five browser projects) and files in `tests/unit/`.
+
+| ID | Task | Status | Evidence |
 |---|---|---|---|
-| M01 | Manifest + 3+ Markdown chapters | Planned | define schema and fixture |
-| M02 | DOM semantic prose | Planned | new reader route |
-| M03 | Continuous chapter scrolling | Planned | mobile + desktop acceptance |
-| M04 | TOC and chapter links | Planned | reader navigation |
-| M05 | Settings persistence | Planned | theme/typography |
-| M06 | Anchor and bookmark | Planned | stable IDs and restore |
-| M07 | Tiny safe enhancement syntax | Planned | AST tests / fallback |
-| M08 | Entity registry + accessible card | Planned | 3 entities minimum |
-| M09 | Manual Chinese ruby on/off | Planned | native HTML ruby |
-| M10 | One bounded fire effect | Planned | no layout shift |
-| M11 | Opt-in audio + mute | Planned | no autoplay |
-| M12 | Static build / deploy | Planned | actual output verification |
-| M13 | Diagnostics + tests | Planned | command logs and browser tests |
-| M14 | Docs + handoff | In progress | documentation PR; accepted only after merge |
+| M01 | Manifest + 3+ Markdown chapters | Done | `compile-book.test.ts`; e2e 连续阅读 |
+| M02 | DOM semantic prose | Done | `render-book.test.ts`; e2e 连续阅读, including DOM text = canonical text and a real copy and paste in three desktop engines |
+| M03 | Continuous chapter scrolling | Done | e2e 连续阅读: whole book by scrolling, no horizontal overflow, desktop and mobile |
+| M04 | TOC and chapter links | Done | e2e 目录与导航 |
+| M05 | Settings persistence | Done | e2e 设置; `reader-state.test.ts` |
+| M06 | Anchor and bookmark | Done | `anchor.test.ts`; e2e 位置与书签: reload, font size, width, ruby, plain mode, window resize |
+| M07 | Tiny safe enhancement syntax | Done | `markdown.test.ts`; e2e 故障样书 |
+| M08 | Entity registry + accessible card | Done | 6 entries of 3 types; e2e 知识卡片, 无障碍 |
+| M09 | Manual Chinese ruby on/off | Done | e2e 注音; `markdown.test.ts` 注音分配 |
+| M10 | One bounded fire effect | Done | e2e 火焰特效: no layout change, pointer passes through, canvas released, reduced motion, hidden tab |
+| M11 | Opt-in audio + mute | Done | e2e 音效: no request or playback before consent, volume 0.4, silent after reload and after switching off |
+| M12 | Static build / deploy | Done | e2e runs on the production build under `/some/sub/path/` with a strict CSP. **No real hosting provider has been tried** |
+| M13 | Diagnostics + tests | Done | `book:check`; 77 new unit tests; 198 browser test runs |
+| M14 | Docs + handoff | In Progress | Written; accepted only after owner review and merge |
 
 ## Runbook — commands and last execution
-~~~sh
-npm ci
-npm run typecheck
-npm test
-npm run build
-npm run dev
-~~~
-**Current audit execution:** not executed; GitHub connector inspects files only. No green build/test claim. Next developer must run locally and paste results here.
+Environment: Linux x64, Node 22.23.5, npm 10.9.9. Clean `npm ci` before the run, 2026-12-16, code at `b0015a9`.
+
+| Command | Result |
+|---|---|
+| `npm ci` | exit 0 |
+| `npm run typecheck` | exit 0 |
+| `npm test` | 15 files, 226 tests passed (149 legacy + 77 new) |
+| `npm run build` | exit 0. Reader JS 31.98 kB (11.70 kB gzip), CSS 11.85 kB (3.74 kB gzip) |
+| `npm run test:e2e` | 198 passed, 2 skipped, 3.1 min. Chromium 158, Firefox 162, WebKit 27.2; Pixel 7 and iPhone 14 profiles |
+| `npm run book:check` | sample book: no diagnostics |
+| `npm run build:studio` | exit 0 |
+| `node scripts/check-template.mjs`, `node scripts/e2e-export-check.mjs` | pass (legacy export; run after `build:studio`) |
+
+The 2 skipped runs are drag-select-and-copy on the mobile profiles: long-press selection is an operating system gesture that cannot be reproduced by automation.
+
+Each of the three code commits was also checked out separately and passes typecheck, unit tests and build.
+
+**Accessibility:** axe finds no violations in prose, card, contents and settings, in all three themes and all five projects.
+
+**Long book:** a generated book of 120 chapters, 543,103 characters and 12,454 blocks, Chromium, 390 px wide viewport:
+
+| | Normal | 4x CPU slowdown |
+|---|---|---|
+| Open to first frame | 0.66 s | 2.3 s |
+| Scroll frame, median / p95 | 16.7 / 17.0 ms | 16.6 / 19.5 ms |
+| One font-size step | 0.34 s | 1.46 s |
+
+## Not verified
+- **Physical phones and tablets.** Mobile results come from emulated profiles. Check long-press selection, address bar behaviour, safe areas and tap accuracy on real iOS and Android devices.
+- **Screen readers.** Roles, names, focus and axe are covered; VoiceOver, TalkBack and NVDA have not been used. Some read ruby text twice.
+- **How the sound actually sounds.** Playback is triggered and the file decodes; nobody has listened to it on speakers.
+- **Real hosting** on GitHub Pages, Cloudflare Pages or Vercel.
+- **Fonts on Windows, macOS, iOS and Android.** Tests used Noto CJK. The font stack falls back to system serif fonts; Android usually has no Chinese serif font and will show sans-serif.
+
+## Known issues and risks
+| Item | Effect | Suggestion |
+|---|---|---|
+| All chapters are in the DOM | Dragging the font slider lags in books of several hundred thousand characters on slow phones | Mount distant chapters lazily (D-025) |
+| Chinese `*emphasis*` is slanted | Legible, but not how Chinese books mark emphasis | Use a Kai typeface where installed |
+| Position on a tall illustration | After reload the view returns to the top of the illustration | Store a fraction for blocks without text |
+| Dependency advisories | `npm audit` reports 9 (1 critical in `vite` 8.0–8.1.6), all present before this work. `vite`, `postcss`, `nanoid` and the test tools are build-time only and not in the deployed reader | Upgrade in a separate PR |
+| No repository licence | Reuse terms for code and sample book are undefined | Owner decision |
 
 ## Next action for remote developer
-1. Resolve/merge the docs PR after review (if open).
-2. Audit current default branch and reproduce existing tests/build.
-3. Create a safe v2 branch or commit plan, preserving legacy sample behavior/history.
-4. Implement M01 + M02: basic manifest, Markdown parser and **independent semantic DOM reader**, with a fresh original three-chapter fixture. Show working desktop/mobile screenshots or e2e output before adding effects.
-5. Update this ledger, mark only evidenced items Done, link exact SHA/PR and test results.
+1. Owner: review and merge the `feat/reader-mvp` pull request.
+2. Deploy `dist/` to the chosen static host; open it on one iPhone and one Android phone and go through "Acceptance walkthrough" in [MVP-SPEC.md](MVP-SPEC.md). Record the results here.
+3. `npm audit fix` in its own PR, then rerun every command in the runbook.
+4. Add CI that runs typecheck, unit tests, build and `test:e2e --project=desktop-chromium` on pull requests.
+5. Then pick one: lazy chapters for long books, or author-assigned block IDs plus a JSON Schema so the format can be frozen (ROADMAP stage D).
 
 ## Session ledger (append-only)
 ### 2026-12-17 — documentation baseline
@@ -77,8 +107,20 @@ npm run dev
 - **Tests run:** none; no local CI environment used.
 - **Known risks:** default branch named `feat/content-export-and-style`, legacy content, old docs may imply v2 readiness, packaging and syntax not finalized.
 - **Next owner:** implementer of M01/M02 after read-only review and build baseline.
-- **PR:** https://github.com/gamesushi/folia/pull/1 (open; not merged as of this log).
+- **PR:** https://github.com/gamesushi/folia/pull/1 (open when this entry was written; merged later as `28e813e`).
 - **Initial documentation commit:** `f8546281b3124c9562f2829e02d690b71c9f7044` (progress log updated in a follow-up commit).
+
+### 2026-12-16 — Reader MVP, stages 0 and A–C
+- **Contributor / branch / PR:** Claude / `feat/reader-mvp` / no PR yet: the session had read access to the repository only, and pushing was refused with HTTP 403. The branch is delivered as a git bundle.
+- **Commits:** `4b6b10f` content model, compiler, sample book; `2ade47a` reader, entry switch; `b0015a9` unit and browser tests; documentation commit after them.
+- **Task IDs:** M01–M13 done, M14 in progress.
+- **Main files:** `src/core/model/`, `src/compiler/`, `src/reader/`, `src/knowledge/`, `src/immersion/`, `src/app/`, `tools/`, `books/letters-in-the-forest/`, `tests/`, `index.html`, `vite.config.ts`, `playwright.config.ts`, `package.json`.
+- **Renamed, content kept:** `index.html` -> `studio.html`, `vite.config.ts` -> `vite.studio.config.ts`, `README.md` -> `docs/legacy/SUSHIBOOK-STUDIO.md`.
+- **Tests:** see the runbook above.
+- **Defects found by the new tests and fixed before commit:** enhancement syntax swallowed following text (token events were not edited in place); settings sliders had no accessible name; panel headers counted as duplicate page banners; a position in the gap between paragraphs resolved to the previous paragraph.
+- **Decisions/deviations:** D-017 to D-030 in [DECISIONS.md](DECISIONS.md).
+- **Blockers:** GitHub write access.
+- **Next smallest step:** push the branch, open the pull request, owner review.
 
 ## Progress update template
 ~~~markdown
