@@ -1,6 +1,6 @@
 # Folia v2 — development progress and handoff log
 
-**Last updated:** 2026-12-17 (Asia/Tokyo); Pages deployment run #49990133059 inspected  
+**Last updated:** 2026-12-17 (Asia/Tokyo); GitHub Pages deployment succeeded on Actions rerun  
 **Repo:** `gamesushi/folia`  
 **Default branch:** `feat/content-export-and-style`; reader MVP merged via [PR #2](https://github.com/gamesushi/folia/pull/2), merge SHA `86e9e9cf764e2ec7f63128ec152c70104aa3eaa2`  
 **Reader MVP branch:** `feat/reader-mvp` (merged, branch may be deleted); original commits `4b6b10f`, `2ade47a`, `b0015a9`, `b5f23ac`  
@@ -142,6 +142,15 @@ Each of the three code commits was also checked out separately and passes typech
 - **Owner unblock:** GitHub repository Settings → Pages → Build and deployment → Source = **GitHub Actions**. Then re-run failed jobs or re-run workflow.
 - **Live URL / device tests:** NOT VERIFIED; do not claim publicly deployed. See `docs/DEPLOYMENT-ACCEPTANCE.md`.
 - **Next:** after Pages enabled, rerun deployment, inspect deployed URL and run online/mobile checks.
+
+### 2026-12-17 — GitHub Pages enabled; deployment successful
+- **Contributor:** ChatGPT, verified with GitHub Actions run/job logs.
+- **Run:** https://github.com/gamesushi/folia/actions/runs/49990133059 (rerun failed jobs after owner enabled GitHub Actions as Pages source).
+- **Publish result:** `Publish to GitHub Pages` **SUCCESS**; `actions/deploy-pages@v4` reported `Reported success!`, environment URL `https://gamesushi.github.io/folia/`.
+- **Build result:** prior `verify` job **SUCCESS** (`npm ci`, typecheck, tests, book check, build, artifact check and upload).
+- **Scope of verification:** hosting platform confirms successful deployment, but live browser page rendering, interactive reader behavior and real device tests **NOT independently verified** by this session; web URL retrieval failed in available environment. This does not indicate the deployed site is broken.
+- **Next:** open live URL in desktop Safari/Chrome, confirm assets and interaction checklist in `docs/DEPLOYMENT-ACCEPTANCE.md`; test iPhone Safari, Android Chrome, VoiceOver/TalkBack, sound playback and record actual results.
+- **Workflow warning:** `actions/deploy-pages@v4` logged Node 20 deprecation (runner forced Node 24); non-blocking but track dependency action updates.
 
 ## Progress update template
 ~~~markdown
