@@ -4,7 +4,7 @@
 **Repo:** `gamesushi/folia` (private at inspection)  
 **Inspected default branch:** `feat/content-export-and-style`  
 **Inspected HEAD:** `87a23940984c4412d6e31acecf5b9ebddf16595d`  
-**Documentation work:** `docs/folia-v2-mvp-handoff` PR (if opened; verify PR/merge status).  
+**Documentation work:** `docs/folia-v2-mvp-handoff` — [PR #1](https://github.com/gamesushi/folia/pull/1), **OPEN / unmerged** at documentation creation.  
 **v2 MVP overall state: PLANNED, NOT SHIPPED.**
 
 ## Evidence policy
@@ -77,7 +77,8 @@ npm run dev
 - **Tests run:** none; no local CI environment used.
 - **Known risks:** default branch named `feat/content-export-and-style`, legacy content, old docs may imply v2 readiness, packaging and syntax not finalized.
 - **Next owner:** implementer of M01/M02 after read-only review and build baseline.
-- **PR / SHA:** add link and SHA following successful creation/merge.
+- **PR:** https://github.com/gamesushi/folia/pull/1 (open; not merged as of this log).
+- **Initial documentation commit:** `f8546281b3124c9562f2829e02d690b71c9f7044` (progress log updated in a follow-up commit).
 
 ## Progress update template
 ~~~markdown
