@@ -1,6 +1,6 @@
 # Folia v2 — development progress and handoff log
 
-**Last updated:** 2026-12-17 (Asia/Tokyo)  
+**Last updated:** 2026-12-17 (Asia/Tokyo); Pages deployment run #49990133059 inspected  
 **Repo:** `gamesushi/folia`  
 **Default branch:** `feat/content-export-and-style`; reader MVP merged via [PR #2](https://github.com/gamesushi/folia/pull/2), merge SHA `86e9e9cf764e2ec7f63128ec152c70104aa3eaa2`  
 **Reader MVP branch:** `feat/reader-mvp` (merged, branch may be deleted); original commits `4b6b10f`, `2ade47a`, `b0015a9`, `b5f23ac`  
@@ -132,6 +132,16 @@ Each of the three code commits was also checked out separately and passes typech
 - **Owner dependency:** GitHub repository Settings → Pages → Source = GitHub Actions. Then workflow must run successfully and expose actual `page_url`.
 - **Next step:** review/merge deployment PR, enable Pages, inspect workflow logs, visit actual URL and perform physical iPhone/Android checklist. Record outcomes in `docs/DEPLOYMENT-ACCEPTANCE.md`.
 - **Known deferred risks:** 9 historical npm audit alerts including 1 critical Vite development dependency; actual security state not rechecked.
+
+### 2026-12-17 — GitHub Pages first real CI/deploy attempt (post-merge)
+- **Contributor:** ChatGPT, GitHub Actions logs inspected.
+- **PR:** [#3](https://github.com/gamesushi/folia/pull/3) merged; commit `71e34663cb86a8c94d1dd6bf30cfa7d780acd5bb`.
+- **Workflow:** https://github.com/gamesushi/folia/actions/runs/49990133059
+- **Verified CI results:** `npm ci`, `npm run typecheck`, `npm test`, `npm run book:check`, `npm run build`, artifact check, and upload artifact all **SUCCESS** in GitHub Actions `verify` job.
+- **Deploy result:** **FAILED** at `actions/deploy-pages@v4`: HTTP 404 on create Pages deployment; log explicitly instructs enabling GitHub Pages at https://github.com/gamesushi/folia/settings/pages.
+- **Owner unblock:** GitHub repository Settings → Pages → Build and deployment → Source = **GitHub Actions**. Then re-run failed jobs or re-run workflow.
+- **Live URL / device tests:** NOT VERIFIED; do not claim publicly deployed. See `docs/DEPLOYMENT-ACCEPTANCE.md`.
+- **Next:** after Pages enabled, rerun deployment, inspect deployed URL and run online/mobile checks.
 
 ## Progress update template
 ~~~markdown
