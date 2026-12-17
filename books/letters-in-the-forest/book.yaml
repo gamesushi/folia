@@ -1,0 +1,25 @@
+format: enhanced-book
+formatVersion: "0.1"
+
+book:
+  id: demo.letters-in-the-forest
+  version: 1.0.0
+  title: 林间来信
+  author: 原创示范作品
+  description: 一封没有寄信人的信，一盏认得路的灯，和一座三十年没有亮过的塔。
+  language: zh-CN
+
+reading:
+  defaultTheme: parchment
+
+chapters:
+  - id: chapter-001
+    source: chapters/001.md
+  - id: chapter-002
+    source: chapters/002.md
+  - id: chapter-003
+    source: chapters/003.md
+
+sounds:
+  spell-cast:
+    source: assets/audio/spell-cast.wav

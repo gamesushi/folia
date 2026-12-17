@@ -1,0 +1,11 @@
+id: location/jiuta
+type: location
+name: 旧塔
+aliases: [雾岭旧塔]
+summary: 雾岭上的一座石塔，从前夜夜点灯，给林子里的人指路。灯已经熄了三十年。
+facts:
+  - label: 位置
+    value: 灰雀驿以东，穿过整片林子
+relations:
+  - target: item/yingtong
+    label: 认得来这里的路
