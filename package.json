@@ -4,17 +4,21 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "npm run build:player && vite",
-    "build": "tsc && npm run build:player && vite build",
-    "build:player": "vite build -c vite.player.config.ts && node scripts/copy-player.mjs",
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
     "test": "vitest run",
     "test:watch": "vitest",
-    "export:content": "tsx scripts/export-content.ts",
-    "book:check": "tsx tools/check-book.ts"
+    "test:e2e": "playwright test",
+    "book:check": "tsx tools/check-book.ts",
+    "dev:studio": "npm run build:player && vite -c vite.studio.config.ts",
+    "build:studio": "npm run build:player && vite build -c vite.studio.config.ts",
+    "build:player": "vite build -c vite.player.config.ts && node scripts/copy-player.mjs",
+    "export:content": "tsx scripts/export-content.ts"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.0",
     "@tailwindcss/vite": "^4.3.3",
     "@types/jsdom": "^30.0.0",

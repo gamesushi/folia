@@ -19,7 +19,7 @@ function buildStandaloneHtml(template, source) {
 }
 
 const out = buildStandaloneHtml(TPL, sampleStory);
-const f = 'dist/__e2e_export_check.html';
+const f = 'dist-studio/__e2e_export_check.html';
 writeFileSync(f, out);
 
 const unescaped = (out.match(/<\/script>/g) || []).length;
@@ -38,9 +38,9 @@ console.log('contains type="module" (expect false):', hasModuleScript);
 // 抽取内联经典脚本做语法检查
 const m = out.match(/<script>\s*([\s\S]*?)<\/script>\s*<\/body>/);
 if (m) {
-  writeFileSync('dist/__e2e_inline.js', m[1]);
+  writeFileSync('dist-studio/__e2e_inline.js', m[1]);
   try {
-    execSync('node --check dist/__e2e_inline.js', { stdio: 'pipe' });
+    execSync('node --check dist-studio/__e2e_inline.js', { stdio: 'pipe' });
     console.log('inline JS syntax: OK');
   } catch (e) {
     console.log('inline JS syntax FAILED:\n', String(e.stderr || e).slice(0, 400));
