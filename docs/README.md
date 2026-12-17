@@ -1,6 +1,6 @@
 # Folia v2 design documentation
 
-**Status:** product specification and MVP plan; **NOT** a completed v2 implementation. **Updated:** 2026-12-17.  
+**Status:** product specification plus an implemented reader MVP; see [PROGRESS.md](PROGRESS.md) for what is verified. **Updated:** 2026-12-16.  
 **Temporary name:** Folia (may change for trademark/domain reasons).  
 **Repository:** https://github.com/gamesushi/folia
 
@@ -15,10 +15,11 @@
 8. [AUTHORING-AND-DISTRIBUTION.md](AUTHORING-AND-DISTRIBUTION.md) — AI-native Studio, CLI, packaging and exports.
 9. [ROADMAP.md](ROADMAP.md) — full staged path and exit gates.
 10. [DECISIONS.md](DECISIONS.md) — binding choices vs unresolved proposals.
-11. [MVP-CODEX-PROMPT.md](MVP-CODEX-PROMPT.md) — ready-to-assign implementation instructions.
+11. [MVP-CODEX-PROMPT.md](MVP-CODEX-PROMPT.md) — the original implementation brief (historical once the MVP is accepted).
+12. [AUTHORING-GUIDE.md](AUTHORING-GUIDE.md) — 写书指南: how to write and check a book, implemented syntax only.
 
 ## Relationship to older documents
-Root-level `SushiBook-语法评审.md`, `SushiBook-三层重构计划书.md`, and `SushiBook-项目评审与路线图.md` are **historical records of the legacy scene-based engine**. Their old Phase 1–6 completion statements **do not signify completion of the Folia v2 roadmap**. The root README also presently describes the legacy implementation. Do not rewrite history.
+Root-level `SushiBook-语法评审.md`, `SushiBook-三层重构计划书.md`, and `SushiBook-项目评审与路线图.md` are **historical records of the legacy scene-based engine**. Their old Phase 1–6 completion statements **do not signify completion of the Folia v2 roadmap**. The legacy README was moved unchanged to [legacy/SUSHIBOOK-STUDIO.md](legacy/SUSHIBOOK-STUDIO.md). Do not rewrite history.
 
 ## Document statuses
 - **Decided:** product direction and MVP scope.

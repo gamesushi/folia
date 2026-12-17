@@ -1,6 +1,6 @@
 # Folia v2 staged roadmap
 
-**This is a plan, not evidence of delivery.** Use [PROGRESS.md](PROGRESS.md) as the status ledger, not the historical SushiBook phase logs.
+**This is a plan, not evidence of delivery.** Stages 0 and A–C are implemented on `feat/reader-mvp` (2026-12-16) and await owner review; D onwards have not started. Use [PROGRESS.md](PROGRESS.md) as the status ledger, not the historical SushiBook phase logs.
 
 ## Milestones
 | Stage | Definition of done | MVP? |
