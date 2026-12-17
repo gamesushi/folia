@@ -1,10 +1,10 @@
 # Folia v2 — development progress and handoff log
 
-**Last updated:** 2026-12-16 (America/Los_Angeles)  
+**Last updated:** 2026-12-17 (Asia/Tokyo)  
 **Repo:** `gamesushi/folia`  
-**Default branch:** `feat/content-export-and-style` at `28e813e` (documentation [PR #1](https://github.com/gamesushi/folia/pull/1) merged)  
-**Reader MVP branch:** `feat/reader-mvp`, commits `4b6b10f`, `2ade47a`, `b0015a9` and the documentation commit after them  
-**v2 MVP overall state: M01–M13 DONE on the branch; M14 waits for owner review and merge. Not deployed.**
+**Default branch:** `feat/content-export-and-style`; reader MVP merged via [PR #2](https://github.com/gamesushi/folia/pull/2), merge SHA `86e9e9cf764e2ec7f63128ec152c70104aa3eaa2`  
+**Reader MVP branch:** `feat/reader-mvp` (merged, branch may be deleted); original commits `4b6b10f`, `2ade47a`, `b0015a9`, `b5f23ac`  
+**v2 MVP overall state: M01–M13 verified in Claude's recorded test environment; M14 documentation merged via PR #2. Real hosting and physical-device acceptance NOT YET verified.**
 
 ## Evidence policy
 - **Done** = implementation exists and named acceptance/tests verified in a recorded environment.
@@ -46,7 +46,7 @@ Evidence names refer to `describe` blocks in `tests/e2e/*.spec.ts` (five browser
 | M11 | Opt-in audio + mute | Done | e2e 音效: no request or playback before consent, volume 0.4, silent after reload and after switching off |
 | M12 | Static build / deploy | Done | e2e runs on the production build under `/some/sub/path/` with a strict CSP. **No real hosting provider has been tried** |
 | M13 | Diagnostics + tests | Done | `book:check`; 77 new unit tests; 198 browser test runs |
-| M14 | Docs + handoff | In Progress | Written; accepted only after owner review and merge |
+| M14 | Docs + handoff | Done (merge verified) | PR #2 merged 2026-12-17; later deployment notes must stay current |
 
 ## Runbook — commands and last execution
 Environment: Linux x64, Node 22.23.5, npm 10.9.9. Clean `npm ci` before the run, 2026-12-16, code at `b0015a9`.
@@ -121,6 +121,17 @@ Each of the three code commits was also checked out separately and passes typech
 - **Decisions/deviations:** D-017 to D-030 in [DECISIONS.md](DECISIONS.md).
 - **Blockers:** GitHub write access.
 - **Next smallest step:** push the branch, open the pull request, owner review.
+
+### 2026-12-17 — Pages deployment automation & live acceptance preparation
+- **Contributor / branch:** ChatGPT / `ops/pages-deploy-and-acceptance` (review PR planned).
+- **Prior merged work:** Folia Reader MVP merged in [PR #2](https://github.com/gamesushi/folia/pull/2), merge commit `86e9e9cf764e2ec7f63128ec152c70104aa3eaa2`.
+- **Files added:** `.github/workflows/pages.yml`; `docs/DEPLOYMENT-ACCEPTANCE.md`. **File modified:** `docs/PROGRESS.md`.
+- **Objective:** CI typecheck + unit tests + book check + static build + GitHub Pages automatic deployment on pushes to current default branch; live and mobile acceptance checklist.
+- **Status:** Implementation submitted for review. No workflow run or deployed page verified yet.
+- **Tests:** NOT RUN by this contributor; the current execution environment cannot clone GitHub or install dependencies. Prior 226 unit / 198 browser test results are from Claude's separate development environment, not independently rerun here.
+- **Owner dependency:** GitHub repository Settings → Pages → Source = GitHub Actions. Then workflow must run successfully and expose actual `page_url`.
+- **Next step:** review/merge deployment PR, enable Pages, inspect workflow logs, visit actual URL and perform physical iPhone/Android checklist. Record outcomes in `docs/DEPLOYMENT-ACCEPTANCE.md`.
+- **Known deferred risks:** 9 historical npm audit alerts including 1 critical Vite development dependency; actual security state not rechecked.
 
 ## Progress update template
 ~~~markdown
